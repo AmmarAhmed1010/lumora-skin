@@ -1,0 +1,64 @@
+/* Clear, restrained navigation layer */
+.site-header{height:76px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);padding:0 clamp(22px,5vw,76px);background:rgba(251,249,243,.97);border-bottom:1px solid #dedbd0;box-shadow:0 3px 16px #27291c0a;backdrop-filter:blur(12px)}
+.site-header:before{display:none}
+.site-header>.wordmark{position:relative;z-index:2;justify-self:start;gap:9px;color:#344334;font-size:12px;letter-spacing:.12em}
+.site-header>.wordmark img{width:42px;height:42px}
+.site-header>.wordmark span{font-size:11px;letter-spacing:.15em;color:inherit}
+.site-header>.main-nav{position:static;z-index:2;transform:none;height:auto;justify-content:center;gap:clamp(18px,2.7vw,40px);padding:0;background:none;border:0}
+.site-header>.main-nav a{color:#34372f;font-size:12px;font-weight:500;letter-spacing:.015em;text-transform:none;padding:12px 0}
+.site-header>.main-nav a:after{bottom:5px;height:1px;background:#52624b}
+.site-header>.main-nav a:hover,.site-header>.main-nav a:focus-visible{color:#52624b}
+.site-header>.header-actions{position:static;z-index:2;justify-self:end;gap:14px;color:#34372f;font-size:12px}
+.site-header .search-open{width:44px;height:44px;display:grid;place-items:center;padding:10px;color:inherit;border-radius:50%}
+.site-header .search-open:hover{background:#eeece3}
+.site-header .search-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.site-header .cart-trigger{min-height:44px;gap:8px;font-size:12px;letter-spacing:.015em;text-transform:none}
+.site-header .cart-count{width:22px;height:22px;border-color:#c9b887;color:#344334;font-size:10px}
+.site-header .menu-toggle{display:none}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #52624b;outline-offset:3px;border-radius:3px}
+@media(max-width:960px){
+ .site-header{height:70px;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:0 20px}
+ .site-header>.menu-toggle{display:flex;position:relative;z-index:32;width:44px;height:44px;align-items:center;justify-content:center;gap:5px;border:0;border-radius:50%;background:transparent;cursor:pointer}
+ .site-header>.menu-toggle:hover{background:#eeece3}
+ .site-header>.menu-toggle span{position:absolute;width:18px;height:1.5px;background:#344334;transition:transform .2s,top .2s}
+ .site-header>.menu-toggle span:first-child{transform:translateY(-3px)}
+ .site-header>.menu-toggle span:last-child{transform:translateY(3px)}
+ .site-header>.menu-toggle[aria-expanded=true] span:first-child{transform:rotate(45deg)}
+ .site-header>.menu-toggle[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
+ .site-header>.wordmark{justify-self:center;gap:7px}
+ .site-header>.wordmark img{width:37px;height:37px}
+ .site-header>.wordmark span{font-size:10px;letter-spacing:.11em}
+ .site-header>.main-nav{display:none;position:absolute;top:100%;left:0;right:0;height:auto;transform:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 22px 18px;background:#fbf9f3;border-top:1px solid #e5e1d6;box-shadow:0 14px 22px #27291c18}
+ .site-header>.main-nav.open{display:flex}
+ .site-header>.main-nav a{min-height:48px;display:flex;align-items:center;padding:0 5px;border-bottom:1px solid #e8e4d9;font-size:15px}
+ .site-header>.main-nav a:last-child{border-bottom:0}
+ .site-header>.main-nav a:after{display:none}
+ .site-header>.header-actions{gap:5px}
+ .site-header .cart-trigger{gap:6px}
+}
+@media(max-width:400px){
+ .site-header{padding:0 12px;grid-template-columns:40px minmax(0,1fr) auto;gap:4px}
+ .site-header>.menu-toggle,.site-header .search-open{width:40px;height:40px}
+ .site-header>.wordmark{gap:4px}
+ .site-header>.wordmark img{width:31px;height:31px}
+ .site-header>.wordmark span{font-size:8px;letter-spacing:.085em}
+ .site-header .bag-label{display:none}
+ .site-header .cart-trigger{min-width:40px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.site-header>.menu-toggle span{transition:none}}
+
+/* Premium gold nav lockup: larger cropped monogram, fixed header height. */
+.site-header{background:rgba(251,249,243,.98);border-bottom:1px solid #cbb276;box-shadow:0 5px 20px #35261010}
+.site-header>.wordmark{height:100%;position:relative;padding-left:48px;gap:0;color:#342817;white-space:nowrap}
+.site-header>.wordmark img{position:absolute;left:0;top:50%;width:56px;height:66px;transform:translateY(-50%);object-fit:contain}
+.site-header>.wordmark span{display:flex;flex-direction:column;gap:3px;font-family:var(--serif);font-size:15px;line-height:1;letter-spacing:.12em;color:#342817}
+.site-header>.wordmark span small{font:600 8px/1 var(--sans);letter-spacing:.31em;color:#9a762e}
+.site-header>.main-nav a{color:#423a2c;font-size:13px;font-weight:500;letter-spacing:.025em;transition:color .2s}
+.site-header>.main-nav a:after{background:#b58b3b;bottom:5px}
+.site-header>.main-nav a:hover,.site-header>.main-nav a:focus-visible{color:#98732d}
+.site-header>.header-actions{color:#423a2c}
+.site-header .search-open:hover,.site-header>.menu-toggle:hover{background:#f0eadc}
+.site-header .cart-count{border-color:#bb984f;color:#674c1c;background:#fffdf8}
+.site-header a:focus-visible,.site-header button:focus-visible{outline-color:#a67f36}
+@media(max-width:960px){.site-header>.wordmark{padding-left:44px}.site-header>.wordmark img{width:49px;height:58px}}
+@media(max-width:400px){.site-header>.wordmark{padding-left:36px}.site-header>.wordmark img{width:41px;height:49px}.site-header>.wordmark span{font-size:8px}.site-header>.wordmark span small{font-size:6px}}
