@@ -110,25 +110,3 @@
  .header-actions{justify-self:end;gap:9px;font-size:8px}
  .header-actions button{font-size:21px}
 }
-
-/* Minimal centered navigation from the latest user reference. */
-@media(min-width:621px){
- .site-header{height:70px;display:flex;justify-content:center;padding:0;background:linear-gradient(105deg,#d6ad3d 0%,#f0d36c 24%,#e3c04e 53%,#f2d879 78%,#d4a936 100%);box-shadow:0 3px 12px #72562120}
- .site-header:before{display:none}
- .site-header>.wordmark{display:none}
- .site-header>.main-nav{position:relative;inset:auto;width:100%;height:70px;transform:none;padding:0 150px;gap:clamp(30px,4.6vw,68px);background:linear-gradient(90deg,#d5ae45aa,#f0d36baf 50%,#d8b143aa);border:0}
- .site-header>.main-nav a{font-size:15px;letter-spacing:0;color:#17130b}
- .site-header>.main-nav a:after{height:1px;bottom:-7px;background:#5b4319}
- .site-header>.header-actions{position:absolute;right:24px;top:50%;transform:translateY(-50%)}
- .site-header .search-open{display:none}
- .site-header .cart-trigger{font-size:10px;letter-spacing:.04em}
- .menu-toggle{display:none}
-}
-@media(max-width:620px){
- .site-header{height:72px;background:linear-gradient(110deg,#d6ad3d,#f0d36c 46%,#d6ad3d);}
- .site-header:before{display:block}
- .site-header>.wordmark{display:flex}
- .site-header>.main-nav{background:linear-gradient(130deg,#e7ca68,#f4df8c 50%,#d4ad48)}
- .site-header .search-open{display:none}
- .site-header .cart-trigger{font-size:8px}
-}
