@@ -110,3 +110,7 @@
  .header-actions{justify-self:end;gap:9px;font-size:8px}
  .header-actions button{font-size:21px}
 }
+
+.product-visual{isolation:isolate}.product-visual .product-alt-image{position:absolute;inset:0;opacity:1;object-fit:cover!important;padding:0!important;background:transparent!important;mix-blend-mode:normal!important;transition:opacity .45s ease}.product-card:hover .product-visual .product-alt-image,.product-card:focus-within .product-visual .product-alt-image{opacity:0}.product-card:hover .product-visual>img:first-child,.product-card:focus-within .product-visual>img:first-child{opacity:1}.product-card .product-visual>img:first-child{opacity:0;transition:opacity .45s ease}
+
+.collections-preview .collection-tile img{object-fit:cover;object-position:center 54%;padding:0;background:#f1e5d2;display:block}

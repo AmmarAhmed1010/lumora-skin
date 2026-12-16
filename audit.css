@@ -69,6 +69,18 @@ button,a,input,textarea{touch-action:manipulation}
 @media(max-width:620px){.site-header{height:64px}.site-header>.main-nav{top:64px}.site-header>.wordmark span{font-size:10px}.site-header>.wordmark img{width:43px;height:43px}.hero{height:630px}.hero-copy{left:7%;right:7%;top:52px;transform:none}.hero h1{font-size:clamp(42px,10vw,55px)}.hero-description{max-width:28ch;font-size:14px}.hero-image{width:67%;height:48%;right:1%;top:auto;bottom:2%;object-fit:contain}.hero-wash{background:linear-gradient(180deg,#fbf8f1 0%,#fbf8f1ed 35%,#fbf8f155 75%,transparent)}.promise-strip{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:12px;font-size:9px}.collections-preview,.collection,.arrivals-section,.ritual,.why{padding:60px 6%}.section-heading{gap:12px}.heading-note{font-size:14px}.collection-tile img{height:170px;padding:8px;background:transparent}.collection-tile span,.collection-tile b{font-size:8px}.collection-tile h3{font-size:17px}.category-filters{gap:8px}.filter-chip{font-size:11px;padding:8px 10px}.shop-search{width:100%}.shop-search input{width:100%}.product-grid,.arrivals-section .product-grid{gap:11px}.product-name{font-size:15px}.product-price{font-size:12px}.product-subtitle{font-size:10px}.rating{font-size:9px}.editorial-copy>p:not(.eyebrow){font-size:13px}.why-grid{grid-template-columns:1fr}.why-grid p{font-size:12px}.newsletter-form{width:100%}.footer-column{font-size:11px}.footer-bottom{font-size:9px}.contact-form input,.contact-form textarea{font-size:14px}}
 @media(max-width:380px){.site-header>.wordmark span{font-size:8px}.hero h1{font-size:40px}.hero-buttons{gap:12px}.hero-buttons .text-link{font-size:10px}.collection-tile img{height:145px}}
 
+/* Keep the lifestyle photo visible on hover and fill the responsive card. */
+.product-card .product-visual:has(.product-alt-image){position:relative;overflow:hidden;aspect-ratio: .9;background:#eee3d1}
+.product-card .product-visual:has(.product-alt-image)>img:first-child,
+.product-card:hover .product-visual:has(.product-alt-image)>img:first-child,
+.product-card:focus-within .product-visual:has(.product-alt-image)>img:first-child{opacity:0;transform:none}
+.product-card .product-visual .product-alt-image,
+.product-card:hover .product-visual .product-alt-image,
+.product-card:focus-within .product-visual .product-alt-image{position:absolute;inset:0;width:100%;height:100%;padding:0!important;object-fit:cover!important;object-position:center;background:transparent!important;mix-blend-mode:normal!important;opacity:1;transform:scale(1);transition:transform .45s ease}
+@media(hover:hover) and (pointer:fine){.product-card:hover .product-visual .product-alt-image{transform:scale(1.035)}}
+@media(max-width:620px){.product-card .product-visual:has(.product-alt-image){aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.product-card .product-visual .product-alt-image{transition:none}}
+
 /* Enlarge the logo artwork without letting it set the navbar's height. */
 @media(min-width:761px){
  .site-header>.wordmark{display:flex;position:absolute;z-index:2;left:5%;top:0;height:100%;padding-left:58px;align-items:center}
