@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="assets/lumora-monogram.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ef">
+  <title>Product | LUMORASKINCARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="audit.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="currency.css">
+  <link rel="stylesheet" href="product.css"><link rel="stylesheet" href="storefront.css">
+</head>
+<body>
+  <a class="skip-link" href="#product-main">Skip to product</a>
+  <header class="site-header">
+    <button class="menu-toggle" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+    <a class="wordmark" href="index.html#home" aria-label="LUMORASKINCARE home"><img src="assets/lumora-monogram.png" alt=""><span>LUMORA<small>SKINCARE</small></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="index.html#shop" aria-current="page">Shop</a><a href="index.html#collections">Collections</a>
+      <a href="index.html#story">Our story</a><a href="index.html#ritual">The ritual</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions"><button type="button" class="wishlist-open" aria-label="Open wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.5-8.8 10.2-8.8 10.2S3.2 13.3 3.2 8.8a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span class="wishlist-count">0</span></button><button class="search-open" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.4 4.4"></path></svg></button><a class="cart-trigger" href="#cart" aria-label="Shopping bag"><svg class="bag-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l1 12H4l1-12Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="bag-label">Bag</span><span class="cart-count">0</span></a></div>
+  </header>
+  <main id="product-main" class="product-page">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="index.html#home">Home</a><span aria-hidden="true">/</span><a href="index.html#shop">Shop</a><span aria-hidden="true">/</span><span class="breadcrumb-name" aria-current="page">Product</span></nav>
+    <div class="product-not-found" hidden><h1>Product not found</h1><p>Explore the collection to find your next favorite.</p><a class="button button-dark" href="index.html#shop">Browse products</a></div>
+    <div class="product-content" hidden>
+      <section class="product-layout" aria-label="Product details">
+        <div class="product-gallery" aria-label="Product images">
+          <div class="product-stage">
+            <button class="stage-zoom" type="button" aria-label="Zoom product image"><img class="stage-image" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m14.5 14.5 5 5M7 10h6M10 7v6"></path></svg> Zoom</span></button>
+            <button class="stage-arrow stage-prev" type="button" aria-label="Previous image">‹</button>
+            <button class="stage-arrow stage-next" type="button" aria-label="Next image">›</button>
+          </div>
+          <div class="product-thumbnails" role="group" aria-label="Choose product image"></div>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow product-category"></p><h1 class="detail-name"></h1>
+          <p class="detail-rating"></p><p class="detail-price" data-usd-amount="0"></p>
+          <p class="detail-description"></p>
+          <form class="purchase-form">
+            <label for="product-quantity">Quantity</label>
+            <div class="purchase-actions">
+              <div class="quantity-stepper"><button type="button" class="quantity-minus" aria-label="Decrease quantity">−</button><input id="product-quantity" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" required><button type="button" class="quantity-plus" aria-label="Increase quantity">+</button></div>
+              <button class="button button-dark product-submit" type="submit">Add to cart <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <p class="product-shipping">Complimentary shipping over <span data-usd-amount="65"></span></p>
+        </div>
+      </section>
+      <section class="product-information" aria-labelledby="information-title">
+        <p class="eyebrow">THE DETAILS</p><h2 id="information-title">Meet your skincare.</h2>
+        <div class="information-grid">
+          <article><h3>Benefits</h3><ul class="benefit-list"></ul></article>
+          <article><h3>Key ingredients</h3><ul class="ingredient-list"></ul></article>
+          <article><h3>How to use</h3><p class="detail-use"></p></article>
+          <article><h3>Skin type</h3><p class="detail-skin"></p><p class="skin-note">Skin type suggestions are general guidance. Patch test new products.</p></article>
+        </div>
+      </section>
+      <section class="related-page"><div class="section-heading"><div><p class="eyebrow">COMPLETE YOUR ROUTINE</p><h2>Related <em>products.</em></h2></div></div><div class="product-grid related-page-grid"></div></section><a class="back-to-shop text-link" href="index.html#shop">← Back to shop</a>
+    </div>
+  </main>
+  <footer class="footer product-footer"><a class="wordmark" href="index.html#home"><img src="assets/lumora-monogram.png" alt=""><span>LUMORA<small>SKINCARE</small></span></a><a href="index.html#contact">Contact us</a><span>© 2026 LUMORASKINCARE</span></footer>
+  <div class="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart" aria-label="Shopping bag" aria-modal="true" role="dialog" hidden>
+    <div class="drawer-head"><div><p class="eyebrow">YOUR LITTLE LINEUP</p><h2>Your bag <span class="drawer-count">(0)</span></h2></div><button class="drawer-close" aria-label="Close cart">×</button></div>
+    <div class="cart-items"></div>
+    <div class="cart-empty"><span>✳</span><p>Your bag is waiting<br>for something lovely.</p><a href="index.html#shop" class="button button-dark close-and-shop">Explore the collection</a></div>
+    <div class="cart-summary"><form class="coupon-form"><label for="coupon-code">Discount code</label><div><input id="coupon-code" placeholder="Enter code" maxlength="32" autocomplete="off"><button type="submit">Apply</button></div><small class="coupon-hint">Try LUMORA10 for 10% off.</small><small class="coupon-status" role="status"></small></form><div class="coupon-applied" hidden><span></span><button type="button" class="remove-coupon">Remove</button></div><div class="shipping-note">You're <span class="shipping-remaining">$65</span> away from complimentary shipping</div><div class="cart-subtotal-row"><span>Subtotal</span><span class="cart-subtotal"></span></div><div class="subtotal"><span>Estimated total</span><strong>$0</strong></div><p>Shipping and taxes are calculated at checkout.</p><button class="button button-dark checkout-button">Continue to checkout <span>→</span></button></div></aside>
+  <dialog class="wishlist-dialog" aria-labelledby="wishlist-title"><button type="button" class="wishlist-close" aria-label="Close wishlist">×</button><div class="wishlist-content"><p class="eyebrow">YOUR SAVED FAVORITES</p><h2 id="wishlist-title">Your <em>wishlist.</em></h2><div class="product-grid wishlist-grid"></div></div></dialog><dialog class="zoom-dialog" aria-label="Zoom product image">
+    <div class="zoom-toolbar"><span class="zoom-caption"></span><button class="zoom-scale" type="button" aria-pressed="false">Zoom in</button><button class="zoom-close" type="button" aria-label="Close image zoom">×</button></div>
+    <div class="zoom-viewport"><img class="zoom-image" alt=""></div>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div class="currency-picker">
+    <div class="currency-panel" id="currency-panel" hidden><div class="currency-list" role="group" aria-label="Currencies"></div><p class="currency-status"></p><p class="currency-credit"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a></p></div>
+    <button class="currency-toggle" type="button" aria-controls="currency-panel" aria-expanded="false" aria-label="Choose currency, current currency PKR"><img src="assets/flags/pk.svg" alt=""><span class="currency-code">PKR</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <script src="commerce.js"></script><script src="currency.js"></script><script src="storefront.js"></script><script src="shop.js"></script><script src="product.js"></script>
+</body>
+</html>

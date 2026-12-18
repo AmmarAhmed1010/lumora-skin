@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Checkout | LUMORA SKINCARE</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <header class="checkout-header">
+    <a class="checkout-brand" href="index.html" aria-label="LUMORA SKINCARE home">
+      <img src="assets/lumora-monogram.png" alt="">
+      <span>LUMORA<small>SKINCARE</small></span>
+    </a>
+    <span class="secure-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure checkout</span>
+  </header>
+  <main class="checkout-layout">
+    <section class="checkout-main" aria-labelledby="checkout-title">
+      <a class="back-link" href="index.html#shop">← Continue shopping</a>
+      <p class="kicker">LUMORA ORDER</p>
+      <h1 id="checkout-title">Checkout</h1>
+      <ol class="steps" aria-label="Checkout steps">
+        <li><span>1</span> Bag</li><li aria-current="step"><span>2</span> Details</li><li><span>3</span> Payment</li>
+      </ol>
+      <details class="mobile-summary" hidden>
+        <summary>Order summary <strong id="mobile-total">—</strong></summary>
+        <div id="mobile-summary-slot"></div>
+      </details>
+      <p id="cancel-notice" class="notice" hidden>Payment was cancelled. Your bag is still saved and you can try again.</p>
+      <form id="checkout-form">
+        <div class="section-heading"><span class="kicker">01 / CONTACT</span><h2>Guest checkout</h2></div>
+        <p class="muted">No account is needed. Enter your email to continue to secure payment.</p>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+        <div class="section-heading delivery-heading"><span class="kicker">02 / DELIVERY</span><h2>Shipping & billing</h2></div>
+        <p class="muted">You’ll enter your shipping and billing addresses on the next, secure payment page. You can use the same address for both.</p>
+        <div class="secure-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          <div><strong>Secure payment with Stripe</strong><span>Card details are entered on Stripe’s hosted checkout.</span></div>
+        </div>
+        <p id="checkout-status" class="status" role="status" aria-live="polite">Loading checkout…</p>
+        <button class="primary" type="submit" id="pay-button" disabled>Continue to payment <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <aside class="summary" aria-labelledby="summary-title">
+      <div class="summary-heading"><div><p class="kicker">YOUR SELECTION</p><h2 id="summary-title">Order summary</h2></div></div>
+      <div class="currency-field"><label for="checkout-currency">Payment currency</label><select id="checkout-currency"></select></div>
+      <div id="summary-lines" class="summary-lines"></div>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="summary-subtotal">—</dd></div>
+        <div id="discount-row" hidden><dt>Discount</dt><dd id="summary-discount"></dd></div>
+        <div><dt>Shipping</dt><dd id="summary-shipping">—</dd></div>
+        <div class="total"><dt>Estimated total</dt><dd id="summary-total">—</dd></div>
+      </dl>
+      <p class="muted fine" id="tax-note">Shipping is shown above.</p>
+      <a class="edit-bag" href="index.html?bag=1#shop">Edit your bag →</a>
+    </aside>
+  </main>
+  <script src="commerce.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

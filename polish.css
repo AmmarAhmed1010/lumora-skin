@@ -1,0 +1,95 @@
+/* Shared storefront interactions */
+:root {
+  --gold-light:#f4e5bf;
+  --gold-mid:#e4c889;
+  --gold-edge:#ad853d;
+  --gold-ink:#382b17;
+  --ease-soft:cubic-bezier(.2,.7,.2,1);
+}
+
+@view-transition { navigation:auto; }
+::view-transition-old(root) { animation:page-out 140ms ease both; }
+::view-transition-new(root) { animation:page-in 240ms var(--ease-soft) both; }
+@keyframes page-out { to { opacity:0; } }
+@keyframes page-in { from { opacity:0; } to { opacity:1; } }
+
+.button-dark,.button-outline,.checkout-button,.modal-add,
+.purchase-form .button {
+  background:linear-gradient(110deg,var(--gold-mid),var(--gold-light) 48%,#d8b572);
+  border:1px solid var(--gold-edge);
+  color:var(--gold-ink);
+  transition:box-shadow 180ms ease,transform 180ms var(--ease-soft),filter 180ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .button-dark:hover,.button-outline:hover,.checkout-button:hover,.modal-add:hover,
+  .purchase-form .button:hover {
+    color:var(--gold-ink);
+    background:linear-gradient(110deg,#dbba75,#f0dbab 48%,#d2aa61);
+    box-shadow:0 5px 14px #73521e29;
+    transform:translateY(-2px);
+  }
+}
+.button-dark:active,.button-outline:active,.checkout-button:active,
+.purchase-form .button:active { transform:translateY(0); }
+
+.product-card {
+  transition:transform 260ms var(--ease-soft),box-shadow 260ms var(--ease-soft);
+}
+.product-card .product-visual:has(.product-photo) {
+  aspect-ratio:1;
+  overflow:hidden;
+  background:#f1e5d2;
+}
+.product-card .product-visual .product-photo {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform 500ms var(--ease-soft);
+}
+@media (hover:hover) and (pointer:fine) {
+  .product-card:hover { transform:translateY(-4px); box-shadow:0 12px 25px #62471f20; }
+  .product-card:hover .product-visual .product-photo { transform:scale(1.05); }
+}
+.product-card:focus-within { box-shadow:0 0 0 2px var(--gold-edge); }
+.product-thumb img { object-position:center; }
+.stage-image:not(.contain) { object-position:center; }
+
+.motion-ready {
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 550ms var(--ease-soft),transform 550ms var(--ease-soft);
+}
+.motion-ready.is-visible { opacity:1; transform:none; }
+
+@media(max-width:860px) {
+  .site-header > .main-nav {
+    display:flex;
+    visibility:hidden;
+    opacity:0;
+    transform:translateY(-8px);
+    pointer-events:none;
+    transition:opacity 180ms ease,transform 200ms var(--ease-soft),visibility 200ms;
+  }
+  .site-header > .main-nav.open {
+    visibility:visible;
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+    animation:none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+  ::view-transition-old(root),::view-transition-new(root) { animation:none; }
+  .motion-ready,.motion-ready.is-visible { opacity:1; transform:none; transition:none; }
+  .product-card,.product-card .product-visual .product-photo,
+  .button-dark,.button-outline,.checkout-button,.modal-add,.purchase-form .button,
+  .site-header > .main-nav { transition:none; }
+  .product-card:hover,.product-card:hover .product-visual .product-photo,
+  .button-dark:hover,.button-outline:hover,.checkout-button:hover,.purchase-form .button:hover {
+    transform:none;
+  }
+}

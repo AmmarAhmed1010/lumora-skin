@@ -1,0 +1,5 @@
+.lumora-data/
+.lumora-*/
+.env
+.env.*
+!.env.example
