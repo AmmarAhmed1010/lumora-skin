@@ -24,7 +24,7 @@
   let cart = {}, coupon = '', quote = null, rateId = '', generation = 0, requestId = '';
   try { cart = JSON.parse(localStorage.getItem('lumora-cart') || '{}'); } catch {}
   try { coupon = JSON.parse(localStorage.getItem('lumora-coupon') || '""'); } catch {}
-  if (coupon !== 'LUMORA10') coupon = '';
+  if (!['LUMORA10', 'LUXURIES10'].includes(coupon)) coupon = '';
   const items = Object.entries(cart || {}).filter(([, quantity]) => Number.isSafeInteger(quantity) && quantity > 0)
     .map(([id, quantity]) => ({ id, quantity }));
   $('#cancel-notice').hidden = !new URLSearchParams(location.search).has('cancelled');
@@ -78,7 +78,7 @@
       rateId = data.rates.id;
       showQuote(quote);
       const config = currency.config;
-      const ratesUnavailable = data.rates.source !== 'Exchange Rate API' && currency.code !== 'USD' && !config?.referenceRatesAllowed;
+      const ratesUnavailable = data.rates.source !== 'Exchange Rate API' && !['USD', 'PKR'].includes(currency.code) && !config?.referenceRatesAllowed;
       status.textContent = !config?.checkoutConfigured ? 'Online payments are currently unavailable. Your bag is saved.'
         : ratesUnavailable ? 'Current exchange rates are unavailable. Choose USD or try again later.' : '';
       button.disabled = !config?.checkoutConfigured || ratesUnavailable;

@@ -25,7 +25,7 @@ const productId=new URLSearchParams(location.search).get('id');
 const product=products.find(item=>item.id===productId);
 if(!product){
   $('.product-not-found').hidden=false;
-  document.title='Product not found | LUMORASKINCARE';
+  document.title='Product not found | LUMORA SKIN CARE';
 } else {
   try {
     const previous=JSON.parse(localStorage.getItem('lumora-recent')||'[]');
@@ -35,7 +35,7 @@ if(!product){
   const details=productDetails[product.id];
   const photos=[{src:product.gallery},{src:details.photos[0]},{src:product.img,contain:true}];
   let currentPhoto=0;
-  document.title=`${product.name} | LUMORASKINCARE`;
+  document.title=`${product.name} | LUMORA SKIN CARE`;
   $('.breadcrumb-name').textContent=product.name;
   $('.product-category').textContent=`${product.category.toUpperCase()} · LUMORA DAILY`;
   $('.detail-name').textContent=product.name;
@@ -45,6 +45,18 @@ if(!product){
   $('.detail-rating').replaceChildren(reviewLink);
   $('.detail-price').dataset.usdAmount=product.price;
   $('.detail-price').textContent=money(product.price);
+  function updateVolumePricing(){
+    $('.detail-unit-price').textContent=LumoraVolume.unitLabel(product, true);
+    const amount=Number($('.volume-amount').value);
+    const ml=amount*($('.volume-unit').value==='L'?1000:1);
+    $('.volume-result').textContent=Number.isFinite(ml)&&ml>0&&ml<=100000
+      ? 'Estimated price · '+money(LumoraVolume.priceFor(product,ml))
+      : 'Enter a volume up to 100,000 ml.';
+  }
+  $('.volume-amount').addEventListener('input',updateVolumePricing);
+  $('.volume-unit').addEventListener('change',updateVolumePricing);
+  document.addEventListener('lumora:currencychange',updateVolumePricing);
+  updateVolumePricing();
   $('.detail-description').textContent=product.description;
   $('.detail-use').textContent=product.use;
   $('.detail-skin').textContent=details.skin;

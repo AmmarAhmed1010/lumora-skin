@@ -22,7 +22,7 @@
     options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.currency === code)));
     const rates = window.LumoraCurrency.config?.rates;
     const date = new Date(rates?.updated);
-    status.textContent = rates?.source === 'Exchange Rate API' && !Number.isNaN(date.getTime())
+    status.textContent = code === 'PKR' ? 'Fixed rate · $1 = Rs. 276.50' : rates?.source === 'Exchange Rate API' && !Number.isNaN(date.getTime())
       ? 'Rates · ' + date.toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
       : 'Reference rates';
     document.querySelectorAll('[data-usd-amount]').forEach(el => el.textContent = window.LumoraCurrency.format(Number(el.dataset.usdAmount)));

@@ -4,14 +4,31 @@ function previewCard(p){
   return `<article class="product-card preview-card"><div class="product-visual"><img class="product-photo" src="${p.photo}" alt="LUMORA ${p.name}" loading="lazy" decoding="async"><span class="product-badge">PRODUCT PREVIEW</span></div><div class="product-meta"><div class="product-name">${p.name}</div></div><a class="text-link preview-link" href="#contact">Ask about this product →</a></article>`;
 }
 function productCard(p,i){return window.LumoraFeatures.productCard(p,i)}
+function filterFeaturedCollection(){
+  const gallery=$('.featured-collection');
+  if(!gallery)return;
+  let visible=0;
+  $$('.luxury-card',gallery).forEach(card=>{
+    const matchesCategory=category==='All'||card.dataset.categories.split(' ').includes(category);
+    const matchesSearch=card.textContent.toLowerCase().includes(query.trim().toLowerCase());
+    card.hidden=!(matchesCategory&&matchesSearch);
+    if(!card.hidden)visible++;
+  });
+  gallery.hidden=visible===0;
+}
 function renderProducts(){
+  filterFeaturedCollection();
   const items=products.filter(p=>(category==='All'||p.category===category)&&`${p.name} ${p.subtitle} ${p.category}`.toLowerCase().includes(query.toLowerCase()));
   $('#product-grid').innerHTML=items.length?items.map(productCard).join(''):'<p class="no-results">No products found. Try another search.</p>';
   $('#arrival-grid').innerHTML=products.slice().reverse().map(productCard).join('')+productPreviews.map(previewCard).join('');
 }
 function selectCategory(value){
   category=value;
-  $$('.filter-chip').forEach(button=>button.classList.toggle('active',button.dataset.category===value));
+  $$('.filter-chip').forEach(button=>{
+    const active=button.dataset.category===value;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
   renderProducts();
 }
 document.addEventListener('click',event=>{
@@ -32,7 +49,7 @@ function syncSectionFromScroll(){
     const marker=$('.site-header').getBoundingClientRect().bottom+Math.min(150,innerHeight*.22);
     let current=null;
     for(const item of navSections){if(item.section.getBoundingClientRect().top<=marker)current=item;else break}
-    setActiveSection(current?current.link.dataset.navSection:'shop');
+    setActiveSection(current?current.link.dataset.navSection:'home');
   });
 }
 window.addEventListener('scroll',syncSectionFromScroll,{passive:true});

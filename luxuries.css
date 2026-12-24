@@ -1,0 +1,43 @@
+/* Luxuries Skin Care collection and brand presentation */
+.wordmark span { font-family: Georgia, serif; font-size: 17px; letter-spacing: .14em; line-height: 1.05; }
+.wordmark span small { display: block; margin-top: 4px; font: 600 9px/1.2 Arial, sans-serif; letter-spacing: .27em; }
+.site-header .wordmark img { width: 45px; height: 45px; }
+.hero { background: #f8f1e5; }
+.hero .hero-image { object-fit: cover; }
+@media (min-width: 761px) {
+  .hero { height: clamp(510px, 43vw, 690px); min-height: 0; overflow: hidden; }
+  .hero .hero-image { position: absolute; top: 0; right: 0; left: auto; width: 59%; height: 100%; padding: 0; clip-path: none; object-position: 54% center; }
+  .hero .hero-wash { background: linear-gradient(90deg, #f8f1e5 0%, #f8f1e5 38%, #f8f1e5e8 43%, #f8f1e500 54%); }
+  .hero .hero-copy { left: 7%; right: auto; top: 50%; max-width: 40%; transform: translateY(-50%); }
+}
+@media (max-width: 760px) {
+  .hero .hero-image { object-fit: cover; width: 100%; height: 49%; top: auto; bottom: 0; right: 0; left: 0; clip-path: none; padding: 0; }
+  .hero .hero-wash { background: linear-gradient(180deg,#f8f1e5 0%,#f8f1e5 49%,#f8f1e500 67%); }
+  .hero .hero-copy { top: 7%; left: 7%; right: 7%; transform: none; }
+  .site-header .wordmark img { width: 33px; height: 33px; }
+  .wordmark span { font-size: 12px; }
+  .wordmark span small { font-size: 7px; margin-top: 2px; }
+}
+.luxury-gallery { margin-top: clamp(50px, 7vw, 105px); }
+.luxury-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; border-top: 1px solid #bba277; padding-top: 24px; margin-bottom: 24px; }
+.luxury-gallery-heading h3 { font: 400 clamp(29px, 4vw, 50px)/1.15 Georgia, serif; margin: 8px 0 0; color: #392a1d; }
+.luxury-gallery-heading > p { max-width: 300px; color: #685846; font: 14px/1.6 Arial, sans-serif; }
+.luxury-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px 16px; }
+.luxury-card { padding: 0 0 13px; border: 0; background: transparent; text-align: left; color: #392a1d; cursor: pointer; min-width: 0; }
+.luxury-image { position: relative; display: block; overflow: hidden; background: #e9ddca; }
+.luxury-image img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+.luxury-image::after { content: ''; position: absolute; right: 9px; bottom: 9px; width: 32px; height: 32px; border-radius: 50%; background: #f8f1e5e8 url('assets/lumora/mark.svg') center/85% no-repeat; }
+.luxury-card-title { display: block; font: 400 clamp(16px,1.65vw,24px)/1.25 Georgia, serif; margin-top: 10px; }
+.luxury-card-link { display: block; color: #795b2c; font: 600 11px/1.6 Arial, sans-serif; margin-top: 3px; }
+.luxury-card:focus-visible,.luxury-close:focus-visible { outline: 2px solid #8d6528; outline-offset: 3px; }
+.luxury-dialog { width: min(620px,calc(100% - 28px)); max-width: none; max-height: 90dvh; padding: 0; border: 1px solid #cfb687; background: #fbf6ed; color: #392a1d; overflow: auto; }
+.luxury-dialog::backdrop { background: #21180dbb; }
+.luxury-dialog > img { width: 100%; max-height: 55dvh; object-fit: contain; display: block; background: #eee3d2; }
+.luxury-close { position: absolute; top: 10px; right: 10px; border: 1px solid #d0b47d; background: #fbf6ed; color: #392a1d; border-radius: 50%; width: 38px; height: 38px; font-size: 24px; cursor: pointer; }
+.luxury-dialog-copy { display: flex; align-items: start; gap: 14px; padding: 24px; }
+.luxury-dialog-mark { width: 42px; height: 42px; }
+.luxury-dialog-copy h2 { font: 400 30px/1.2 Georgia,serif; margin: 6px 0; }
+.luxury-description { font: 15px/1.6 Arial,sans-serif; margin: 8px 0 0; }
+@media (max-width: 900px) { .luxury-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 620px) { .luxury-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 10px; } .luxury-gallery-heading { display: block; } }
+.luxury-format { margin: 12px 0 0; color: #795b2c; font: 600 12px/1.5 Arial,sans-serif; }

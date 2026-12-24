@@ -14,7 +14,7 @@ const server = http.createServer(async (req, res) => {
   try { requested = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end('Bad request'); return; }
   if (requested === '/api/newsletter') { handleNewsletter(req, res); return; }
-  if (requested === '/favicon.ico') { res.writeHead(302, { Location: '/assets/lumora-monogram.png' }).end(); return; }
+  if (requested === '/favicon.ico') { res.writeHead(302, { Location: '/assets/lumora/mark.svg' }).end(); return; }
   if (requested === '/api/store-policy' && req.method === 'GET') {
     return payments.reply(res, 200, { shippingCountries: payments.shippingCountries, shippingCents: payments.shippingCents, freeShippingCents: payments.freeShippingCents, returnPolicy: (process.env.LUMORA_RETURN_POLICY || '').slice(0, 3000) });
   }
@@ -60,4 +60,4 @@ const server = http.createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 4173);
-server.listen(port, process.env.HOST || '127.0.0.1', () => console.log('LUMORASKINCARE: http://localhost:' + port));
+server.listen(port, process.env.HOST || '127.0.0.1', () => console.log('LUMORA SKIN CARE: http://localhost:' + port));

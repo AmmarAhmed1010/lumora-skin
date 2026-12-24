@@ -1,16 +1,16 @@
 // Shared display and checkout pricing. The server owns rates and product prices.
 (() => {
   const symbols = { USD: '$', AUD: 'A$', CAD: 'C$', EUR: '€', GBP: '£', SEK: 'kr ', PKR: 'Rs. ' };
-  const fallback = { USD: 1, AUD: 1.564214, CAD: 1.446493, EUR: 0.935267, GBP: 0.783388, SEK: 10.644033, PKR: 276.285495 };
+  const fallback = { USD: 1, AUD: 1.564214, CAD: 1.446493, EUR: 0.935267, GBP: 0.783388, SEK: 10.644033, PKR: 276.5 };
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   let code = read('lumora-currency') || 'PKR';
   if (!Object.hasOwn(symbols, code)) code = 'PKR';
   let config = null;
   function convertedCents(usd) {
-    return Math.round(Math.round(usd * 100) * (config?.rates.rates[code] || fallback[code]));
+    return Math.round(usd * 100 * (config?.rates.rates[code] || fallback[code]));
   }
   function formatMinor(cents) {
-    return symbols[code] + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return symbols[code] + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: code === 'PKR' ? 0 : 2, maximumFractionDigits: 2 });
   }
   function format(usd) { return formatMinor(convertedCents(usd)); }
   function change(next) {

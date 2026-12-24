@@ -12,7 +12,7 @@ window.LumoraFeatures = (() => {
   let coupon = read('lumora-coupon', '');
   if (!Array.isArray(saved)) saved = [];
   if (!Array.isArray(viewed)) viewed = [];
-  const coupons = { LUMORA10: 0.10 };
+  const coupons = { LUXURIES10: 0.10, LUMORA10: 0.10 };
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.5-8.8 10.2-8.8 10.2S3.2 13.3 3.2 8.8a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/></svg>';
   const find = id => products.find(p => p.id === id);
   const savedButton = id => {
@@ -25,7 +25,7 @@ window.LumoraFeatures = (() => {
       '<span class="product-badge">' + p.badge + '</span><a class="product-open" href="product.html?id=' + encodeURIComponent(p.id) + '" aria-label="View details for ' + p.name + '"></a>' +
       savedButton(p.id) + '<button class="add-button" data-add="' + p.id + '" aria-label="Add ' + p.name + ' to bag">+</button></div>' +
       '<div class="product-meta"><div><a class="product-name" href="product.html?id=' + encodeURIComponent(p.id) + '">' + p.name + '</a><div class="product-subtitle">' + p.subtitle +
-      '</div></div><span class="product-price">' + money(p.price) + '</span></div><a class="rating" href="index.html?reviewProduct=' + p.id + '#reviews">Customer reviews →</a></article>';
+      '</div><div class="unit-price">' + LumoraVolume.unitLabel(p) + '</div></div><span class="product-price">' + money(p.price) + '</span></div><a class="rating" href="index.html?reviewProduct=' + p.id + '#reviews">Customer reviews →</a></article>';
   }
   function renderRecent() {
     const section = document.querySelector('#recently-viewed');

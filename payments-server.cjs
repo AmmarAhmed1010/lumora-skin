@@ -10,7 +10,7 @@ const catalog = {
   'glow-serum': { name: 'Morning Dew Serum', cents: 4200 },
   'eye-cream': { name: 'Soft Focus Eye Cream', cents: 3800 }
 };
-const referenceRates = { USD: 1, AUD: 1.564214, CAD: 1.446493, EUR: 0.935267, GBP: 0.783388, SEK: 10.644033, PKR: 276.285495 };
+const referenceRates = { USD: 1, AUD: 1.564214, CAD: 1.446493, EUR: 0.935267, GBP: 0.783388, SEK: 10.644033, PKR: 276.5 };
 const currencies = Object.keys(referenceRates);
 const key = process.env.STRIPE_SECRET_KEY || '';
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
@@ -24,8 +24,10 @@ if (!Number.isSafeInteger(shippingCents) || shippingCents < 0 || !shippingCountr
 let snapshot, fetchedAt = 0, pending;
 
 function makeSnapshot(rates, updated, source) {
+  // Merchant pricing rate: USD 1 = PKR 276.50.
+  rates = { ...rates, PKR: 276.5 };
   const id = crypto.createHash('sha256').update(JSON.stringify(rates)).digest('hex').slice(0, 20);
-  return { id, rates, updated, source };
+  return { id, rates, updated, source, fixedCurrencies: ['PKR'] };
 }
 async function getRates() {
   if (snapshot && Date.now() - fetchedAt < 12 * 60 * 60 * 1000) return snapshot;
@@ -82,7 +84,7 @@ function limited(req) {
 function validateOrder(body) {
   if (!body || !Array.isArray(body.items) || !body.items.length || body.items.length > Object.keys(catalog).length || !currencies.includes(body.currency)) return null;
   const coupon = body.coupon || '';
-  if (!['', 'LUMORA10'].includes(coupon)) return null;
+  if (!['', 'LUMORA10', 'LUXURIES10'].includes(coupon)) return null;
   const seen = new Set();
   for (const item of body.items) {
     if (!item || !Object.hasOwn(catalog, item.id) || seen.has(item.id) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 20) return null;
@@ -92,7 +94,7 @@ function validateOrder(body) {
 }
 function calculateQuote(order, rates) {
   const rate = rates.rates[order.currency];
-  const discountRate = order.coupon === 'LUMORA10' ? 0.1 : 0;
+  const discountRate = ['LUMORA10', 'LUXURIES10'].includes(order.coupon) ? 0.1 : 0;
   const lines = order.items.map(item => {
     const product = catalog[item.id];
     const original = Math.round(product.cents * rate);
@@ -128,7 +130,7 @@ async function orderRequest(req, res, create) {
   const quote = calculateQuote(order, rates);
   if (!create) return reply(res, 200, { quote, rates });
   if (!configured) return reply(res, 503, { error: 'Online payments are not configured yet.' });
-  if (key.startsWith('sk_live_') && rates.source !== 'Exchange Rate API' && order.currency !== 'USD' && process.env.LUMORA_ALLOW_REFERENCE_RATES !== '1') {
+  if (key.startsWith('sk_live_') && rates.source !== 'Exchange Rate API' && !['USD', 'PKR'].includes(order.currency) && process.env.LUMORA_ALLOW_REFERENCE_RATES !== '1') {
     return reply(res, 503, { error: 'Current exchange rates are unavailable. Choose USD or try again later.' });
   }
   if (body.rateId !== rates.id) return reply(res, 409, { error: 'Exchange rates changed. Review your updated total and try again.', rates });

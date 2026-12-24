@@ -1,0 +1,187 @@
+/* Lumora Skin Care */
+:root {
+  --lumora-ivory: #fbf7ee;
+  --lumora-espresso: #302319;
+  --lumora-gold: #a87d37;
+  --lumora-line: #e1cfab;
+  --ink: #30271e;
+  --muted: #665b4c;
+}
+body { background: var(--lumora-ivory); }
+.announcement {
+  background: #302319;
+  color: #f8eed9;
+  letter-spacing: .15em;
+  height: 30px;
+  font-size: 9px;
+}
+.site-header {
+  background: #fcf8f0f5;
+  border-bottom: 1px solid #d8c49b;
+  box-shadow: 0 4px 18px #49321b0a;
+  backdrop-filter: blur(14px);
+  height: 82px;
+  padding-inline: clamp(24px, 5vw, 90px);
+}
+.site-header > .wordmark { gap: 10px; }
+.site-header > .wordmark img { width: 48px; height: 48px; }
+.site-header > .wordmark span {
+  margin: 0; color: #302319; font: 500 21px/1 var(--serif);
+  letter-spacing: .13em; gap: 5px;
+}
+.site-header > .wordmark small {
+  color: #876222; font: 600 9px/1 var(--sans); letter-spacing: .29em;
+}
+.site-header > .main-nav { gap: clamp(18px, 2.2vw, 38px); }
+.site-header > .main-nav a {
+  color: #433528; font: 500 14px/1.3 var(--sans); letter-spacing: .025em;
+}
+.site-header > .main-nav a::after {
+  bottom: 3px; height: 1px; width: 100%; background: #a87d37;
+  transform: scaleX(0); transform-origin: left; transition: transform .22s ease;
+}
+.site-header > .main-nav a:hover::after,
+.site-header > .main-nav a[aria-current]::after { width: 100%; transform: scaleX(1); }
+.site-header > .header-actions { gap: 8px; }
+.site-header .wishlist-open,.site-header .search-open {
+  width: 40px; height: 40px; padding: 9px; border-radius: 50%; color: #493625;
+}
+.site-header .wishlist-open:hover,.site-header .search-open:hover { background: #eee3ce; }
+.site-header .cart-trigger {
+  border: 1px solid #cfb985; border-radius: 24px; padding: 0 11px;
+  min-height: 40px; gap: 7px; color: #493625;
+}
+.site-header .cart-trigger:hover { background: #eee3ce; }
+.site-header .cart-count { width: 19px; height: 19px; border: 0; background: #e9d7ae; }
+.hero { background: #f7eedf; }
+.hero h1 { color: #302319; letter-spacing: -.045em; }
+.hero h1 em { color: #8b6328; }
+.hero .eyebrow { color: #745422; }
+.hero .button-dark {
+  background: #39291b; color: #fff7e7; border-color: #39291b;
+  box-shadow: 0 5px 14px #4c331721;
+}
+.hero .button-dark:hover { background: #594027; }
+.luxury-gallery-heading { border-color: #c5a66c; }
+.luxury-image { background: #e8dbc5; }
+.luxury-card { border-bottom: 1px solid #ded0b6; }
+.luxury-card:hover .luxury-card-link { color: #3d2911; text-decoration: underline; }
+.luxury-image img { transition: transform .35s ease; }
+@media (hover:hover) { .luxury-card:hover img { transform: scale(1.035); } }
+@media (min-width:861px) and (max-width:1100px) {
+  .site-header { padding-inline: 22px; gap: 12px; }
+  .site-header > .main-nav { gap: 16px; }
+  .site-header > .wordmark span { font-size: 17px; }
+  .site-header > .wordmark img { width: 40px; height: 40px; }
+  .site-header > .header-actions { gap: 3px; }
+}
+@media (max-width:860px) {
+  .site-header { height: 68px; padding-inline: 14px; gap: 6px; grid-template-columns: 40px minmax(0,1fr) auto; }
+  .site-header > .wordmark { gap: 5px; }
+  .site-header > .wordmark img { width: 34px; height: 34px; }
+  .site-header > .wordmark span { font-size: 14px; gap: 3px; }
+  .site-header > .wordmark small { font-size: 7px; letter-spacing: .2em; }
+  .site-header > .header-actions { gap: 2px; }
+  .site-header .wishlist-open,.site-header .search-open { width: 34px; height: 40px; padding: 7px; }
+  .site-header .cart-trigger { min-height: 36px; padding: 0 6px; gap: 3px; }
+  .site-header .bag-label { display: none; }
+  .site-header .cart-count { width: 16px; height: 16px; font-size: 9px; }
+  .site-header > .main-nav {
+    background: #fcf8f0; padding: 10px 22px 18px;
+    border-bottom: 1px solid #c7a96d; box-shadow: 0 12px 22px #392b181c;
+  }
+  .site-header > .main-nav a { min-height: 48px; font-size: 15px; border-color: #e8dcc6; }
+  .site-header > .main-nav a::after { width: 32px; bottom: 4px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header > .main-nav a::after,.luxury-image img { transition: none; }
+}
+@media (max-width:860px) {
+  .site-header > .main-nav {
+    padding: 16px 22px 22px;
+    background: #fcf8f0;
+    counter-reset: nav-item;
+  }
+  .site-header > .main-nav::before {
+    content: "Explore Lumora";
+    color: #876222;
+    font: 500 12px/1.4 var(--sans);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    padding: 4px 0 12px;
+  }
+  .site-header > .main-nav a {
+    counter-increment: nav-item;
+    gap: 14px;
+    min-height: 52px;
+    font: 400 19px/1.2 var(--serif);
+  }
+  .site-header > .main-nav a::before {
+    content: counter(nav-item, decimal-leading-zero);
+    color: #8c6b34;
+    font: 500 10px/1 var(--sans);
+    letter-spacing: .08em;
+  }
+  .site-header > .main-nav a::after {
+    content: "↗";
+    position: static;
+    width: auto;
+    height: auto;
+    margin-left: auto;
+    color: #876222;
+    background: none;
+    font: 400 16px/1 var(--sans);
+    transform: none;
+  }
+  .site-header > .main-nav a[aria-current] { color: #876222; }
+}
+/* The Lumora collection uses square product photography. */
+.luxury-image img { aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 1100px) {
+  .luxury-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+/* Featured Lumora imagery belongs to the best sellers section. */
+.featured-collection { margin: 0 0 clamp(32px, 5vw, 64px); }
+.featured-collection .luxury-card { padding-bottom: 12px; }
+.featured-collection .luxury-image::after { display: none; }
+.featured-collection .luxury-card[hidden], .featured-collection[hidden] { display: none; }
+#shop .shop-toolbar { margin-bottom: 24px; }
+#shop .featured-collection { margin-bottom: clamp(26px, 4vw, 48px); }
+.luxury-card-price { display: block; color: #70521f; font: 600 14px/1.4 var(--sans); margin-top: 5px; }
+.luxury-dialog-price { color: #70521f; font: 600 18px/1.4 var(--sans); margin: 8px 0 0; }
+
+.unit-price, .detail-unit-price {
+  color: #796846;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.volume-pricing { margin: 0 0 18px; }
+.volume-estimator { margin-top: 12px; font-size: 14px; color: #59492e; }
+.volume-estimator summary { cursor: pointer; }
+.volume-fields { display: flex; gap: 12px; margin: 12px 0; }
+.volume-fields label { display: grid; gap: 4px; }
+.volume-fields input, .volume-fields select {
+  border: 1px solid #d3c3a4;
+  background: #fffaf2;
+  color: #352b1e;
+  padding: 8px;
+  border-radius: 4px;
+  font: inherit;
+  max-width: 130px;
+}
+.volume-result { font-weight: 600; margin: 6px 0; }
+.volume-estimator small { color: #796846; }
+
+/* Transparent Lumora monogram in the navigation. */
+.site-header > .wordmark img[src$="navbar-logo.png"] {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  left: 0;
+}
+.site-header > .wordmark { padding-left: 50px; }
+@media (max-width: 760px) {
+  .site-header > .wordmark img[src$="navbar-logo.png"] { width: 34px; height: 34px; }
+  .site-header > .wordmark { padding-left: 40px; }
+}
